@@ -4,13 +4,13 @@ plugins {
 
 android {
     namespace = "org.bodriodroid.je8086"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "org.bodriodroid.je8086"
         minSdk = 29
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0-aap"
 
