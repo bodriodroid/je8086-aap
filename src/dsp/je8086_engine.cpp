@@ -1039,10 +1039,9 @@ void fav_delete(Inst *in) {
     in->fav_current = -1;
 }
 
-void fav_pick(Inst *in, int idx, bool occupiedOnly = false) {
+void fav_pick(Inst *in, int idx) {
     std::lock_guard<std::mutex> l(in->fm);
     if (idx < 0 || idx >= kFavSlots) return;
-    if (occupiedOnly && !fav_used(in, idx)) return;
     if (fav_used(in, idx)) {
         { std::lock_guard<std::mutex> l2(in->sm); in->img = in->fav_img[idx]; in->cur_name = in->fav_name[idx]; }
         Cmd c;
@@ -1133,7 +1132,6 @@ void eng_set(void *p, const char *key, const char *val) {
     if (!strcmp(key, "fav_begin")) { fav_begin(in); return; }
     if (!strcmp(key, "fav_save_as")) { fav_save_as(in, val); in->bump(); return; }
     if (!strcmp(key, "favourite")) { fav_pick(in, atoi(val)); return; }
-    if (!strcmp(key, "pad_favourite")) { fav_pick(in, atoi(val), true); return; }
     if (!strcmp(key, "random_patch")) {   // a random patch or performance from every loaded bank, never the current one
         if (!press) return;
         const int nb = bank_count(in);

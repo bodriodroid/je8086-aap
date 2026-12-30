@@ -65,7 +65,7 @@ Load **JE-8086** on a plugin track. The firmware boots in about a second; if the
 
 ### Skin memory profiles for local builds
 
-SDK builds from the current source tree use `reference` by default. This is the profile verified with Pad Favourites on MPC One Gen 2 firmware 3.10.1.12. The packaged 1.1.0 SDK release uses `cropped`, which keeps all 128 rotary poses and animates only the area that changes. The `shared` profile keeps the same knobs and faders and reuses identical background bands across pages. The `compact` profile combines shared backgrounds, 65 rotary poses and SDK faders with a single moving cap image.
+SDK builds from the current source tree use `reference` by default. This is the profile verified on MPC One Gen 2 firmware 3.10.1.12. The packaged 1.1.0 SDK release uses `cropped`, which keeps all 128 rotary poses and animates only the area that changes. The `shared` profile keeps the same knobs and faders and reuses identical background bands across pages. The `compact` profile combines shared backgrounds, 65 rotary poses and SDK faders with a single moving cap image.
 
 | Profile | Rotary knobs and faders | Decoded images, RGBA estimate |
 |---|---|---:|
