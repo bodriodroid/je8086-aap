@@ -7,3 +7,9 @@ data/
 tests/data/*.chunk
 skins/
 __pycache__/
+
+# Android / AAP build
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
