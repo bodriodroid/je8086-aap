@@ -1,0 +1,13 @@
+<plugins xmlns="urn:org.androidaudioplugin.core">
+  <plugin name="JE-8086" category="Instrument" developer="bodriodroid"
+      unique-id="urn:org.bodriodroid.je8086/JE8086"
+      library="libje8086-aap.so">
+
+    <!-- Extensions BOM matching aap-core 0.12.3: state, presets, parameters,
+         MIDI2, buses, plugin-info, GUI (no custom GUI yet). Ports are
+         created implicitly: stereo audio out + MIDI2 in/out.
+         The 180 JP-8000 parameters are provided dynamically through the
+         parameters extension instead of being listed here. -->
+    <extensions bom="0.12.3" />
+  </plugin>
+</plugins>

@@ -160,6 +160,13 @@ Set `MPC_SDK` or `MPC_VST` to use an existing checkout. `./build-sdk.sh stage <a
 
 The SDK package targets ARM64 standalone MPCs with MPC OS 3.10.1 or later and External Plugin Support enabled. MPC Sample supports effects only.
 
+## Android (AAP)
+
+JE-8086 also builds as an AAP (aap-core) instrument plugin for Android from
+the `android/` folder, reusing the same engine. See [docs/AAP.md](docs/AAP.md)
+for building, ROM placement (`Android/data/org.bodriodroid.je8086/files/je8086/roms/`)
+and current limitations. No ROM is included there either.
+
 ## Credits
 JE-8086 for MPC is built on other people's work. See [CREDITS.md](CREDITS.md) for the details.
 - **[gearmulator](https://github.com/dsp56300/gearmulator)** by dsp56300 and contributors: the JP-8000 emulation and the JE-8086 plugin it comes from.
