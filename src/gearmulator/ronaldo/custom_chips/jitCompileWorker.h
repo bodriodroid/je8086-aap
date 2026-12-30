@@ -111,12 +111,15 @@ namespace chips
 		}
 		bool synchronous() const { return m_synchronous; }
 
-#ifdef __linux__
+#if defined(__linux__) && !defined(__ANDROID__)
 		void setWorkerAffinity(const cpu_set_t& affinity)
 		{
 			if (m_thread.joinable() && CPU_COUNT(&affinity))
 				pthread_setaffinity_np(m_thread.native_handle(), sizeof(affinity), &affinity);
 		}
+#elif defined(__ANDROID__)
+		// bionic has no pthread_setaffinity_np; affinity is a hint only.
+		void setWorkerAffinity(const cpu_set_t&) {}
 #endif
 
 		bool inFlight() const { return m_inFlight; }
