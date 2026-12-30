@@ -4,13 +4,13 @@ plugins {
 
 android {
     namespace = "org.bodriodroid.je8086"
-    compileSdk = 37
+    compileSdk = 36
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "org.bodriodroid.je8086"
         minSdk = 29
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0-aap"
 
@@ -56,4 +56,17 @@ android {
 
 dependencies {
     implementation("org.androidaudioplugin:androidaudioplugin:0.12.3")
+}
+
+// aap-core 0.12.3 pulls androidx versions that require compileSdk 37, but the
+// CI runner's sdkmanager has no platforms;android-37. Pin the last versions
+// that compile against SDK 36.
+configurations.all {
+    resolutionStrategy {
+        force("androidx.activity:activity:1.10.1")
+        force("androidx.activity:activity-compose:1.10.1")
+        force("androidx.activity:activity-ktx:1.10.1")
+        force("androidx.lifecycle:lifecycle-runtime-compose-android:2.9.0")
+        force("androidx.lifecycle:lifecycle-runtime-compose:2.9.0")
+    }
 }
